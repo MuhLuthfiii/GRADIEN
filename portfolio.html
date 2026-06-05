@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portofolio Muhammad Luthfi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #FDF6EC;
+      --dark:  #1A1A2E;
+      --coral: #FF6B6B;
+      --teal:  #2EC4B6;
+      --yellow:#FFD166;
+      --purple:#A855F7;
+      --text:  #2D2D2D;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+ 
+    .hero {
+      min-height: 100vh;
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 8%;
+      position: relative;
+      overflow: hidden;
+    }
+
+   
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--teal) 0%, transparent 70%);
+      opacity: .18;
+      top: -120px; right: -100px;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--coral) 0%, transparent 70%);
+      opacity: .2;
+      bottom: -80px; left: 15%;
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: .78rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--teal);
+      border: 1px solid var(--teal);
+      padding: .3em .9em;
+      border-radius: 100px;
+      margin-bottom: 1.4rem;
+      animation: fadeUp .6s ease both;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      line-height: 1.1;
+      color: #fff;
+      animation: fadeUp .7s .1s ease both;
+    }
+
+    .hero-name span { color: var(--coral); }
+
+    .hero-role {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.55);
+      margin-top: .9rem;
+      font-weight: 300;
+      animation: fadeUp .7s .2s ease both;
+    }
+
+    .hero-desc {
+      font-size: .97rem;
+      color: rgba(255,255,255,.7);
+      line-height: 1.75;
+      max-width: 420px;
+      margin-top: 1.4rem;
+      animation: fadeUp .7s .3s ease both;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: .85em 2em;
+      background: var(--coral);
+      color: #fff;
+      border-radius: 8px;
+      font-size: .95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      animation: fadeUp .7s .4s ease both;
+    }
+    .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(255,107,107,.4); }
+
+ 
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn .9s .2s ease both;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 280px; height: 280px;
+    }
+
+    .avatar-ring {
+      position: absolute; inset: -14px;
+      border-radius: 50%;
+      border: 2px dashed rgba(46,196,182,.4);
+      animation: spin 20s linear infinite;
+    }
+
+    .avatar-circle {
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: #fff;
+      user-select: none;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+
+    .badge {
+      position: absolute;
+      background: var(--yellow);
+      color: var(--dark);
+      font-size: .75rem;
+      font-weight: 500;
+      padding: .4em .9em;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .badge-1 { top: 10px; right: -30px; }
+    .badge-2 { bottom: 20px; left: -30px; }
+
+
+    .nav {
+      position: fixed;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+    }
+    .nav a {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(0,0,0,.2);
+      display: block;
+      transition: background .3s, transform .3s;
+    }
+    .nav a:hover { background: var(--coral); transform: scale(1.4); }
+
+    section { padding: 100px 8%; }
+
+    .section-label {
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: .5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 3rem;
+    }
+
+   
+    #pendidikan { background: var(--dark); color: #fff; }
+    #pendidikan .section-title { color: #fff; }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--teal), var(--purple));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding: 1.5rem 1.8rem;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      transition: transform .2s;
+    }
+    .timeline-item:hover { transform: translateX(6px); }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.58rem;
+      top: 1.6rem;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 3px solid var(--dark);
+    }
+
+    .tl-year {
+      font-size: .78rem;
+      color: var(--teal);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: .3rem;
+    }
+    .tl-school {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+    .tl-major {
+      font-size: .9rem;
+      color: rgba(255,255,255,.5);
+      margin-top: .2rem;
+    }
+
+    
+    #keahlian { background: var(--cream); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .skill-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.6rem;
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: 0 4px 20px rgba(0,0,0,.05);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .skill-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+
+    .skill-icon {
+      font-size: 1.8rem;
+      margin-bottom: .8rem;
+    }
+
+    .skill-name {
+      font-weight: 500;
+      font-size: 1rem;
+      margin-bottom: .8rem;
+    }
+
+    .bar-bg {
+      height: 6px;
+      background: #f0eee8;
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      animation: grow 1.2s ease forwards;
+    }
+
+    .skill-card:nth-child(1) .bar-fill { background: var(--coral); width: 0; --target: 90%; }
+    .skill-card:nth-child(2) .bar-fill { background: var(--teal);  width: 0; --target: 80%; }
+    .skill-card:nth-child(3) .bar-fill { background: var(--yellow); width: 0; --target: 85%; }
+    .skill-card:nth-child(4) .bar-fill { background: var(--purple); width: 0; --target: 70%; }
+    .skill-card:nth-child(5) .bar-fill { background: var(--coral); width: 0; --target: 75%; }
+    .skill-card:nth-child(6) .bar-fill { background: var(--teal);  width: 0; --target: 65%; }
+
+    @keyframes grow {
+      to { width: var(--target); }
+    }
+
+    .skill-pct {
+      font-size: .8rem;
+      color: #999;
+      text-align: right;
+      margin-top: .3rem;
+    }
+
+    
+    #kontak {
+      background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+      color: #fff;
+    }
+    #kontak .section-title { color: #fff; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-intro {
+      font-size: .97rem;
+      color: rgba(255,255,255,.6);
+      line-height: 1.8;
+    }
+
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.4rem;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-size: .95rem;
+      transition: background .2s, transform .2s;
+    }
+    .contact-link:hover { background: rgba(255,255,255,.12); transform: translateX(6px); }
+
+    .contact-link-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .cl-email { background: rgba(255,107,107,.2); }
+    .cl-ig    { background: rgba(168,85,247,.2); }
+    .cl-li    { background: rgba(46,196,182,.2); }
+    .cl-gh    { background: rgba(255,209,102,.2); }
+
+  
+    footer {
+      background: #0d0d1a;
+      color: rgba(255,255,255,.35);
+      text-align: center;
+      padding: 2rem;
+      font-size: .82rem;
+    }
+    footer span { color: var(--coral); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 6rem; padding-bottom: 4rem; }
+      .hero-visual { margin-top: 3rem; }
+      .hero-desc { margin: 1.4rem auto 0; }
+      .hero-cta { margin-top: 1.5rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .badge-1 { right: -10px; }
+      .badge-2 { left: -10px; }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+
+<nav class="nav">
+  <a href="#hero" title="Hero"></a>
+  <a href="#pendidikan" title="Pendidikan"></a>
+  <a href="#keahlian" title="Keahlian"></a>
+  <a href="#kontak" title="Kontak"></a>
+</nav>
+
+
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <span class="hero-tag">✦ Portofolio </span>
+    <h1 class="hero-name">Muhammad<br><span>Luthfi</span></h1>
+    <p class="hero-role">Web Developer &amp; UI/UX Enthusiast</p>
+    <p class="hero-desc">
+      Hidup Enjoy
+    </p>
+    <a href="#kontak" class="hero-cta">Hubungi Saya →</a>
+  </div>
+
+  <div class="hero-visual">
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar-circle">R</div>
+      <span class="badge badge-1">🎓 S1 TI</span>
+      <span class="badge badge-2">💻 Mahasiswa</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── PENDIDIKAN ── -->
+<section id="pendidikan">
+  <p class="section-label">Riwayat Belajar</p>
+  <h2 class="section-title">Pendidikan</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <p class="tl-year">2025 — Sekarang</p>
+      <p class="tl-school">Universitas Lampung</p>
+      <p class="tl-major">S1 Teknik Informatika</p>
+    </div>
+    <div class="timeline-item">
+      <p class="tl-year">2021 — 2024</p>
+      <p class="tl-school">SMKN 2 Bandar Lampung</p>
+      <p class="tl-major">Jurusan Teknik Komputer Jaringan</p>
+    </div>
+    <div class="timeline-item">
+      <p class="tl-year">2019 - 2021</p>
+      <p class="tl-school">MTSN 2</p>
+      <p class="tl-major">Murid Biasa</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── KEAHLIAN ── -->
+<section id="keahlian">
+  <p class="section-label">Yang Saya Kuasai</p>
+  <h2 class="section-title">Keahlian</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <p class="skill-name">HTML &amp; CSS</p>
+      <div class="bar-bg"><div class="bar-fill"></div></div>
+      <p class="skill-pct">90%</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <p class="skill-name">JavaScript</p>
+      <div class="bar-bg"><div class="bar-fill"></div></div>
+      <p class="skill-pct">80%</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚛️</div>
+      <p class="skill-name">React JS</p>
+      <div class="bar-bg"><div class="bar-fill"></div></div>
+      <p class="skill-pct">85%</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🐍</div>
+      <p class="skill-name">Python</p>
+      <div class="bar-bg"><div class="bar-fill"></div></div>
+      <p class="skill-pct">70%</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <p class="skill-name">UI/UX Design (Figma)</p>
+      <div class="bar-bg"><div class="bar-fill"></div></div>
+      <p class="skill-pct">75%</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <p class="skill-name">MySQL / Database</p>
+      <div class="bar-bg"><div class="bar-fill"></div></div>
+      <p class="skill-pct">65%</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── KONTAK ── -->
+<section id="kontak">
+  <p class="section-label">Hubungi Saya</p>
+  <h2 class="section-title">Kontak &amp; Media Sosial</h2>
+
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro">
+        jgn lupa chat yh
+      </p>
+    </div>
+
+    <div class="contact-links">
+      <a href="mailto:rizky@email.com" class="contact-link">
+        <span class="contact-link-icon cl-email">📧</span>
+        <div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.45);margin-bottom:.1rem">Email</div>
+          upiww.com
+        </div>
+      </a>
+      <a href="https://instagram.com/rizkyandrian_" target="_blank" class="contact-link">
+        <span class="contact-link-icon cl-ig">📸</span>
+        <div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.45);margin-bottom:.1rem">Instagram</div>
+          @muhluthfi.i
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/rizkyandriansyah" target="_blank" class="contact-link">
+        <span class="contact-link-icon cl-li">💼</span>
+        <div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.45);margin-bottom:.1rem">LinkedIn</div>
+          Muhammad Luthfi
+        </div>
+      </a>
+      <a href="https://github.com/rizkyandrian" target="_blank" class="contact-link">
+        <span class="contact-link-icon cl-gh">🐙</span>
+        <div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.45);margin-bottom:.1rem">GitHub</div>
+          github.com/MuhLuthfii
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Dibuat dengan ❤️ oleh <span>Muhammad Luthfi</span> · 2025
+</footer>
+
+</body>
+</html>
